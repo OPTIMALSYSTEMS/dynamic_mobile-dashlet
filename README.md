@@ -22,9 +22,31 @@ In the enaio® webclient, from version 10.0 Service Release 2, we provide you wi
 
 For the preview area, in which the content and detailed previews are currently displayed, you can configure individual dashlets that, for example, integrate other information sources with the help of so-called dashlet services (e.g. websites such as Wikipedia or Google Maps). Alternatively, you can integrate complete web applications such as the enaio® documentviewer.
 
-## Abstraction Library
+## Abstraction Library for Dashlet Communication with both enaio® webclient and enaio® richclient (new)
 
-In this project there is a abstraction library used to communicate between dashlet and enaio® webclient. The abstraction library is located in js/library. The abstraction library simplify the communication between the dashlet and enaio® webclient and if it is used the dashlet can also be used within ® client with the same code. It is highly recommended to use the abstraction library in any dashlets.
+Abstraction Library is a critical component of this project designed to facilitate seamless communication between the dashlet and both the enaio® webclient and enaio® richclient. This library, located in the "js/library" folder, serves as a fundamental link to enhance interaction between the dashlet and the enaio® platforms.
+
+### Purpose
+
+The Abstraction Library is primarily intended to simplify and streamline the process of communication between the dashlet and both the enaio® webclient and enaio® richclient. By adopting this library, the integration of the dashlet into both platforms becomes a cohesive and straightforward endeavor, all while maintaining a unified codebase.
+
+### Features
+
+- **Enhanced Interaction**: The Abstraction Library acts as an intermediary layer that facilitates smooth and effective communication between the dashlet and the enaio® platforms. This ensures that the dashlet can effortlessly harness the capabilities of both the enaio® webclient and enaio® richclient.
+
+- **Unified Experience**: By incorporating this library, you ensure a consistent user experience for your dashlet, regardless of whether it's used within the enaio® webclient or enaio® richclient. This uniformity minimizes disparities and provides a cohesive interface across platforms.
+
+### Usage
+
+To fully leverage the capabilities of this library, we strongly recommend integrating it into all your dashlet implementations. Doing so offers the following advantages:
+
+1. **Simplified Integration**: The Abstraction Library abstracts the intricacies of communication, significantly reducing the complexity of integrating your dashlet into both the enaio® webclient and enaio® richclient.
+
+2. **Enhanced Compatibility**: Adopting the library ensures smooth compatibility between the dashlet and both the enaio® webclient and enaio® richclient, mitigating potential compatibility challenges.
+
+### Location
+
+Locate the Abstraction Library in the "js/library" folder within the project directory. Its organized structure makes it easily accessible for integration into your dashlet's codebase and for effortless updates in the future.
 
 ## Events
 
