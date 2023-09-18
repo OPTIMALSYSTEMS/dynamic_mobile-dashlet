@@ -4,7 +4,7 @@
 let onInitCallback = null;
 let onUpdateCallback = null;
 let onInitUpdateRegistered = false;
-let cache = null; // load static data from richclient only one time
+let cache = null; // load static data from rich client only one time
 
 /**
  * Registers an onInit callback which is executed once the dashlet is initialized.
@@ -27,7 +27,7 @@ function registerOnUpdateCallback(callback) {
 }
 
 /**
- * Providing only necessary information for this richclient dashlet example.
+ * Providing only necessary information for this rich client dashlet example.
  * We are converting it to be like the webclient structure.
  */
 async function internalOnInitUpdate(data) {
@@ -51,24 +51,24 @@ async function internalOnInitUpdate(data) {
     }
 
     // map data for webClient structure
-    const mappedData = {
+    const mappedData= {
         activeCustomDashlet: {
-            objectTypes: null, // no information from enaio richclient
-            platforms: null, // no information from enaio richclient
+            objectTypes: null, // no information from enaio rich client
+            platforms: null, // no information from enaio rich client
             uri: cache.uri,
             title_DE: cache.dashletCaption,
             title_EN: cache.dashletCaption,
             title_FR: cache.dashletCaption,
-            iconId: null, // no information from enaio richclient
-            users: null, // no information from enaio richclient
-            groups: null, // no information from enaio richclient
+            iconId: null, // no information from enaio rich client
+            users: null, // no information from enaio rich client
+            groups: null, // no information from enaio rich client
         },
         lastSelectedEntry: {
-            hasVariants: null, // no information from enaio richclient
-            mainType: null, // no information from enaio richclient
+            hasVariants: null, // no information from enaio rich client
+            mainType: null, // no information from enaio rich client
             objectTypeId: data.objecttype,
             osid: data.objectident,
-            objectType: null // no information from enaio richclient
+            objectType: null // no information from enaio rich client
         },
         osDashletInit: {
             objectident: data.objectident,
@@ -96,14 +96,14 @@ async function internalOnInitUpdate(data) {
             name: cache.username,
             osGuid: data.userguid,
             userId: data.userid,
-            wfGuid: null, // no information from enaio richclient
+            wfGuid: null, // no information from enaio rich client
             wfOrdId: cache.wfOrgId
         },
         context: null
     }
 
     // execute registered events with mapped data.
-	// onInitCallback is called once. Afterwards we set it to null and then onUpdateCallback is called.
+	// onInitCallback is called once. Afterward we set it to null and then onUpdateCallback is called.
     if (onInitCallback != null) {
         onInitCallback(mappedData);
         onInitCallback = null;
@@ -117,10 +117,9 @@ async function internalOnInitUpdate(data) {
 }
 
 /**
- * Embed a function to the html file as the richclient looks up for a function
- * named osDashletInit in it.
- * For this example we find that this is a clean solution instead of placing it
- * directly into the html file.
+ * Embed a function to the html file as the rich client looks up for a function
+ * named osDashletInit in it. For this example we find that this is a clean solution
+ * instead of placing it directly into the html file.
  */
 function registerOnInitUpdate() {
     if (onInitUpdateRegistered === false) {
@@ -139,7 +138,7 @@ function registerOnInitUpdate() {
 /**
  * Entry method for sending commands to the rich client. The payload is the one for enaio web client.
  * It must be converted before sending it to rich client and the response must also be converted back.
- * This method is async even if the method is synchronus. It must be compatible to web client implementation.
+ * This method is async even if the method is synchronous. It must be compatible to web client implementation.
  * and the web client is async an
  *
  * @param {*} payload web client format
@@ -157,22 +156,23 @@ async function sendToRichClient(payload) {
             return refreshHitListObjects(payload);
         case "openHitListByIds":
             return openHitListByIds(payload);
+        case "getFieldValueByInternal":
+            return getFieldValueByInternal(payload);
     }
 }
 
 async function openLocation(payload) {
     // const inNewTab = payload[1][0];
-    const osid = Number(payload[1][1]);
-
-    await window.osClient.osjxOpenLocation(osid);
+    const osId = Number(payload[1][1]);
+    await window.osClient.osjxOpenLocation(osId);
 }
 
 async function openIndexData(payload) {
     // const inNewTab = payload[1][0];
-    const osid = Number(payload[1][2]);
+    const osId = Number(payload[1][2]);
     const readonly = payload[1][1].toLowerCase() === "view";
 
-    await window.osClient.osjxOpenDataSheet(osid, readonly);
+    await window.osClient.osjxOpenDataSheet(osId, readonly);
 }
 
 async function getSelectedObjects() {
@@ -186,9 +186,8 @@ async function getSelectedObjects() {
 }
 
 async function refreshHitListObjects(payload) {
-    const osid = Number(payload[1][0][0]); // we can only send 1 id
-
-    await window.osClient.osjxRefreshObjectInLists(osid);
+    const osId = Number(payload[1][0][0]); // we can only send 1 id
+    await window.osClient.osjxRefreshObjectInLists(osId);
 }
 
 async function openHitListByIds(payload) {
@@ -201,6 +200,10 @@ async function openHitListByIds(payload) {
     };
 
     await window.osClient.osjxOpenResultList(JSON.stringify(request));
+}
+
+async function getFieldValueByInternal(payload) {
+    return await window.osClient.getFieldValueByInternal(payload[1][0]);
 }
 
 // Export functions to be used in other JavaScript files.

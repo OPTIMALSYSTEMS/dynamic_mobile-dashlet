@@ -34,13 +34,13 @@ function registerOnUpdateCallback(onUpdateCallback, trustedOrigin = "*") {
 }
 
 /**
- * Opens the indexdata mask for the currently selected osid.
+ * Opens the index data mask for the currently selected osid.
  * 
- * @param {boolean} inNewTab indicates whether or not the indexdata mask should be opened in a new tab. Default is (false).
+ * @param {boolean} inNewTab indicates whether the index data mask should be opened in a new tab. Default is (false).
  * @param {string} mode should the index data view be opened in read-only mode (view) or in edit mode (edit). Default is (edit) mode.
  * @param {string} objectId the osId of the DMS object.
  * @param {string} objectTypeId the objectTypeId of the DMS object. This increases the performance when opening the index data view.
- * @returns {boolean} true if the objectId and objectTypeId are valid and the opening was successful. Otherwise false.
+ * @returns {boolean} true if the objectId and objectTypeId are valid and the opening was successful. Otherwise, false.
  * @link https://help.optimal-systems.com/enaio_develop/display/WEB/openIndexData
  */
 async function openIndexData(inNewTab, mode, objectId, objectTypeId = undefined) {
@@ -50,7 +50,7 @@ async function openIndexData(inNewTab, mode, objectId, objectTypeId = undefined)
 /**
  * Opens the location in the current browser tab (or a location selection in the case of several possible locations) for the DMS object transferred as a parameter.
  * 
- * @param {boolean} inNewTab indicates whether or not the hit list should be opened in a new tab.
+ * @param {boolean} inNewTab indicates whether the hit list should be opened in a new tab.
  * @param {string} objectId the osId of the DMS object.
  * @param {string} [objectTypeId] the objectTypeId of the DMS object. This increases the performance when opening the location.
  * @param {string} [parentId] the osId of the parent DMS object to open a specific location if the object has multiple locations.
@@ -91,7 +91,7 @@ async function refreshHitListObjects(osIds) {
  * Display a mixed hit list with freely selected objects.
  * 
  * @param {Array<{objectId: string, objectTypeId: string}>} objects selected objects
- * @param {boolean} [inNewTab] indicates whether or not the hit list should be opened in a new tab
+ * @param {boolean} [inNewTab] indicates whether the hit list should be opened in a new tab
  * @param {string} [title] title of the hit list
  * @param {string} [subTitle] subtitle of the hit list
  * @param {boolean} [executeSingleHitAction] specifies whether to execute the default action when there is a single hit
@@ -106,6 +106,10 @@ async function openHitListByIds(objects, inNewTab = false, title = "", subTitle 
     description: subTitle,
     executeSingleHitAction
   }]);
+}
+
+async function getFieldValueByInternal(internalName){
+  return await sendClientMessage(["getFieldValueByInternal", [internalName]]);
 }
 
 /**
@@ -133,10 +137,13 @@ export {
   registerOnInitCallback,
   registerOnUpdateCallback,
 
-  // Methods
+  // Methods Dashlets
   openIndexData, 
   openLocation,
   getSelectedObjects,
   refreshHitListObjects,
-  openHitListByIds
+  openHitListByIds,
+
+  // Methods modal dialogs
+  getFieldValueByInternal
 };
