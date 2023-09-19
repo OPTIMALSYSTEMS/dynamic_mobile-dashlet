@@ -158,6 +158,8 @@ async function sendToRichClient(payload) {
             return openHitListByIds(payload);
         case "getFieldValueByInternal":
             return getFieldValueByInternal(payload);
+        case "setFieldValueByInternal":
+            return setFieldValueByInternal(payload);
     }
 }
 
@@ -203,6 +205,10 @@ async function openHitListByIds(payload) {
 }
 
 async function getFieldValueByInternal(payload) {
+    return await window.osClient.getFieldValueByInternal(payload[1][0]);
+}
+
+async function setFieldValueByInternal(payload) {
     return await window.osClient.getFieldValueByInternal(payload[1][0]);
 }
 

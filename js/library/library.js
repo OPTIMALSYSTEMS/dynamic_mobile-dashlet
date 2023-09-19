@@ -2,6 +2,7 @@ import * as libWebClient from "./libraryWebClient.js";
 import * as libRichClient from "./libraryRichClient.js";
 
 /**
+ * Available for normal dashlets as well modal dialogs.
  * Registers an onInit callback which is executed once the dashlet is initialized.
  * 
  * @param {Function} onInitCallback The callback
@@ -18,6 +19,7 @@ function registerOnInitCallback(onInitCallback, trustedOrigin = "*") {
 }
 
 /**
+ * Only available for normal dashlets.
  * Registers an onUpdate callback which is executed if something changes in the client.
  * 
  * @param {Function} onUpdateCallback The callback
@@ -34,6 +36,7 @@ function registerOnUpdateCallback(onUpdateCallback, trustedOrigin = "*") {
 }
 
 /**
+ * Only available for normal dashlets.
  * Opens the index data mask for the currently selected osid.
  * 
  * @param {boolean} inNewTab indicates whether the index data mask should be opened in a new tab. Default is (false).
@@ -48,7 +51,9 @@ async function openIndexData(inNewTab, mode, objectId, objectTypeId = undefined)
 }
 
 /**
- * Opens the location in the current browser tab (or a location selection in the case of several possible locations) for the DMS object transferred as a parameter.
+ * Only available for normal dashlets.
+ * Opens the location in the current browser tab (or a location selection in the case of several possible
+ * locations) for the DMS object transferred as a parameter.
  * 
  * @param {boolean} inNewTab indicates whether the hit list should be opened in a new tab.
  * @param {string} objectId the osId of the DMS object.
@@ -63,6 +68,7 @@ async function openLocation(inNewTab, objectId, objectTypeId = undefined, parent
 }
 
 /**
+ * Only available for normal dashlets.
  * Query the currently selected objects.
  * Depending on whether you call getSelectedObjects or the enaio® RichClient compatibility method,
  * you will get a different result. In the former, a JavaScript array with objects consisting of objectId and
@@ -77,6 +83,7 @@ async function getSelectedObjects() {
 }
 
 /**
+ * Only available for normal dashlets.
  * Update/refresh one or more objects in an open hit list.
  * 
  * @param {string[]} osIds of the DMS objects.
@@ -88,6 +95,7 @@ async function refreshHitListObjects(osIds) {
 }
 
 /**
+ * Only available for normal dashlets.
  * Display a mixed hit list with freely selected objects.
  * 
  * @param {Array<{objectId: string, objectTypeId: string}>} objects selected objects
@@ -95,7 +103,7 @@ async function refreshHitListObjects(osIds) {
  * @param {string} [title] title of the hit list
  * @param {string} [subTitle] subtitle of the hit list
  * @param {boolean} [executeSingleHitAction] specifies whether to execute the default action when there is a single hit
- * @return The method has no return value. In the event of an error, an error is triggered. This can be caught with a try-catch-block or error handler for the method.
+ * @return The method has no return value. In case of an error, the error can be caught with a try-catch-block.
  * @link https://help.optimal-systems.com/enaio_develop/display/WEB/openHitListByIds
  */
 async function openHitListByIds(objects, inNewTab = false, title = "", subTitle = "", executeSingleHitAction = false) {
@@ -108,8 +116,30 @@ async function openHitListByIds(objects, inNewTab = false, title = "", subTitle 
   }]);
 }
 
+/**
+ * Only available for modal dialogs.
+ * Return the value of a field given by its internal name. The return value depends on the field type.
+ * See documentation for more information regarding return value.
+ *
+ * @param internalName The internal name of the field
+ * @return {Promise<string|Array<Array<string>>>}
+ * @link https://help.optimal-systems.com/enaio_develop/display/WEB/getFieldValueByInternal
+ */
 async function getFieldValueByInternal(internalName){
-  return await sendClientMessage(["getFieldValueByInternal", [internalName]]);
+  return await sendClientMessage(["setFieldValueByInternal", [internalName]]);
+}
+
+/**
+ * Only available for modal dialogs.
+ * Set the value of a field given by its internal name in the open index data mask behind the modal dialog.
+ * The current value of the index data mask field is completely replaced by the new value.
+ *
+ * @param internalName The internal name of the field
+ * @param value The value to be written into the index data mask field.
+ * @link https://help.optimal-systems.com/enaio_develop/display/WEB/setFieldValueByInternal
+ */
+async function setFieldValueByInternal(internalName, value){
+  return await sendClientMessage(["getFieldValueByInternal", [internalName, value]]);
 }
 
 /**
@@ -145,5 +175,6 @@ export {
   openHitListByIds,
 
   // Methods modal dialogs
-  getFieldValueByInternal
+  getFieldValueByInternal,
+  setFieldValueByInternal
 };
