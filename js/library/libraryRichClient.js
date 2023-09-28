@@ -4,7 +4,8 @@
 let onInitCallback = null;
 let onUpdateCallback = null;
 let onInitUpdateRegistered = false;
-let cache = null; // load static data from rich client only one time
+let dashletCache = null; // static data from rich client only one time for a dashlet
+let isModalDialog = false;
 
 /**
  * Registers an onInit callback which is executed once the dashlet is initialized.
@@ -22,6 +23,10 @@ function registerOnInitCallback(callback) {
  * @param {Function} callback The callback
  */
 function registerOnUpdateCallback(callback) {
+	if (isModalDialog) {
+		throw "Modal dialogs do not trigger a update event. Please do not register one.";
+	}
+	
     onUpdateCallback = callback;
     registerOnInitUpdate();
 }
@@ -29,18 +34,49 @@ function registerOnUpdateCallback(callback) {
 /**
  * Providing only necessary information for this rich client dashlet example.
  * We are converting it to be like the webclient structure.
+ *
+ * @param {Object} initialize data from the rich client.
  */
 async function internalOnInitUpdate(data) {
-    if (cache === null) {
-        cache = {};
-        cache.dashletCaption = window.osClient.osjxGetDashletCaption();
-        cache.uri = window.osClient.osjxGetDashletURL();
-        cache.languageGuiSelected = window.osClient.osjxGetEnvironment(24);
-        cache.languageObjectDefinition = window.osClient.osjxGetEnvironment(33);
-        cache.wfOrgId = window.osClient.osjxGetEnvironment(19);
-        cache.mail = window.osClient.osjxGetEnvironment(16);
-        cache.username = window.osClient.osjxGetEnvironment(3);
-        cache.groups = window.osClient.osjxGetEnvironment(11);
+	if (data.selectedEntry) {
+		if (onUpdateCallback != null) {
+			// Unregister onUpdateCallback because it is not available and write a message to console.
+			console.error("Modal dialogs do not trigger a update event. Please do not register one.");
+			onUpdateCallback = null;
+		}
+		
+		isModalDialog = true;
+		internalOnInitModalDialog(data);
+	} else {
+		internalOnInitUpdateDashlet(data);
+	}
+	
+    // display payload info
+	// main.js code eher!!!!!!
+    //const selectedObjectsHTMLElement = document.getElementById("selectedObjects");
+    //selectedObjectsHTMLElement.innerHTML = `${JSON.stringify(selectedEntries)}`;
+}
+
+/**
+ * Method which is called if the rich client send the initialize event for a dashlet.
+ * The initialize event is also fired in case of a update. The rich client only know
+ * one event. We distinguish then. The onInit event is unregistered after first processing.
+ * From then on all events are redirected to the update callback. The code inside enrich
+ * the rich client data as much as possible to be equal to the webclient data.
+ *
+ * @param {Object} initialize data from the rich client.
+ */
+async function internalOnInitUpdateDashlet(data) {
+	if (dashletCache === null) {
+        dashletCache = {};
+        dashletCache.dashletCaption = window.osClient.osjxGetDashletCaption();
+        dashletCache.uri = window.osClient.osjxGetDashletURL();
+        dashletCache.languageGuiSelected = window.osClient.osjxGetEnvironment(24);
+        dashletCache.languageObjectDefinition = window.osClient.osjxGetEnvironment(33);
+        dashletCache.wfOrgId = window.osClient.osjxGetEnvironment(19);
+        dashletCache.mail = window.osClient.osjxGetEnvironment(16);
+        dashletCache.username = window.osClient.osjxGetEnvironment(3);
+        dashletCache.groups = window.osClient.osjxGetEnvironment(11);
     }
 
     const selectedEntries = await getSelectedObjects();
@@ -55,10 +91,10 @@ async function internalOnInitUpdate(data) {
         activeCustomDashlet: {
             objectTypes: null, // no information from enaio rich client
             platforms: null, // no information from enaio rich client
-            uri: cache.uri,
-            title_DE: cache.dashletCaption,
-            title_EN: cache.dashletCaption,
-            title_FR: cache.dashletCaption,
+            uri: dashletCache.uri,
+            title_DE: dashletCache.dashletCaption,
+            title_EN: dashletCache.dashletCaption,
+            title_FR: dashletCache.dashletCaption,
             iconId: null, // no information from enaio rich client
             users: null, // no information from enaio rich client
             groups: null, // no information from enaio rich client
@@ -83,21 +119,21 @@ async function internalOnInitUpdate(data) {
         selectedEntries: selectedEntries
             .map(f => ({osid: f.objectId, objectTypeId: f.objectTypeId})),
         sessionInfo: {
-            language: cache.languageGuiSelected.substring(0, 2), // only "fr" instead of "fra"
-            languageObjectDefinition: cache.languageObjectDefinition.split("_")[0], // only "de" instead of "de_DE"
+            language: dashletCache.languageGuiSelected.substring(0, 2), // only "fr" instead of "fra"
+            languageObjectDefinition: dashletCache.languageObjectDefinition.split("_")[0], // only "de" instead of "de_DE"
             sessionGuid: data.sessionguid,
             clientType: "rich_client",
             baseUrl: location.origin
         },
         userInfo: {
-            email: cache.mail,
-            fullname: cache.fullname,
-            groups: cache.groups.split(";"),
-            name: cache.username,
+            email: dashletCache.mail,
+            fullname: dashletCache.fullname,
+            groups: dashletCache.groups.split(";"),
+            name: dashletCache.username,
             osGuid: data.userguid,
             userId: data.userid,
             wfGuid: null, // no information from enaio rich client
-            wfOrdId: cache.wfOrgId
+            wfOrdId: dashletCache.wfOrgId
         },
         context: null
     }
@@ -110,10 +146,18 @@ async function internalOnInitUpdate(data) {
     } else if (onUpdateCallback != null) {
         onUpdateCallback(mappedData);
     }
+}
 
-    // display payload info
-    const selectedObjectsHTMLElement = document.getElementById("selectedObjects");
-    selectedObjectsHTMLElement.innerHTML = `${JSON.stringify(selectedEntries)}`;
+/**
+ * Handle the onInit event for modal dialogs and call a callback function if one is registered.
+ *
+ * @param {Object} initialize data from the rich client.
+ */
+function internalOnInitModalDialog(data) {
+	if (onInitCallback != null) {
+        onInitCallback(data);
+        onInitCallback = null;
+	}
 }
 
 /**
@@ -127,7 +171,7 @@ function registerOnInitUpdate() {
 
         const script = document.createElement('script');
         script.type = 'text/javascript';
-        script.innerText = "function osDashletInit(data) { window.internalOnInitUpdate(data); }";
+        script.innerText = "function osDashletInit(data) { window.internalOnInitUpdate(data); } function osInit(data) { window.internalOnInitUpdate(data); }";
 
         document.getElementsByTagName('head')[0].appendChild(script);
 
@@ -146,29 +190,28 @@ function registerOnInitUpdate() {
  */
 async function sendToRichClient(payload) {
     switch (payload[0]) {
-        case "openIndexData":
-            return openIndexData(payload);
-        case "openLocation":
-            return openLocation(payload);
-        case "getSelectedObjects":
-            return getSelectedObjects(payload);
-        case "refreshHitListObjects":
-            return refreshHitListObjects(payload);
-        case "openHitListByIds":
-            return openHitListByIds(payload);
-        case "getFieldValueByInternal":
-            return getFieldValueByInternal(payload);
-        case "setFieldValueByInternal":
-            return setFieldValueByInternal(payload);
+        case "openIndexData": 			return openIndexData(payload);
+        case "openLocation":  			return openLocation(payload);
+        case "getSelectedObjects":		return getSelectedObjects(payload);
+        case "refreshHitListObjects": 	return refreshHitListObjects(payload);
+        case "openHitListByIds":      	return openHitListByIds(payload);
+        case "getFieldValueByInternal": return getFieldValueByInternal(payload);
+		case "setFieldValueByInternal": return setFieldValueByInternal(payload);
     }
 }
 
+/**
+ * Documentation see library.js
+ */
 async function openLocation(payload) {
     // const inNewTab = payload[1][0];
     const osId = Number(payload[1][1]);
     await window.osClient.osjxOpenLocation(osId);
 }
 
+/**
+ * Documentation see library.js
+ */
 async function openIndexData(payload) {
     // const inNewTab = payload[1][0];
     const osId = Number(payload[1][2]);
@@ -177,6 +220,9 @@ async function openIndexData(payload) {
     await window.osClient.osjxOpenDataSheet(osId, readonly);
 }
 
+/**
+ * Documentation see library.js
+ */
 async function getSelectedObjects() {
     const selectedObjects = await window.osClient.osjxGetSelectedObjects();
     return selectedObjects
@@ -187,11 +233,17 @@ async function getSelectedObjects() {
         }));
 }
 
+/**
+ * Documentation see library.js
+ */
 async function refreshHitListObjects(payload) {
     const osId = Number(payload[1][0][0]); // we can only send 1 id
     await window.osClient.osjxRefreshObjectInLists(osId);
 }
 
+/**
+ * Documentation see library.js
+ */
 async function openHitListByIds(payload) {
     const ids = payload[1].objects;
     const title = payload[1].title.length === 0 ? "Gemischte Trefferliste" : payload[1].title;
@@ -204,14 +256,24 @@ async function openHitListByIds(payload) {
     await window.osClient.osjxOpenResultList(JSON.stringify(request));
 }
 
+/**
+ * Documentation see library.js
+ */
 async function getFieldValueByInternal(payload) {
     return await window.osClient.getFieldValueByInternal(payload[1][0]);
 }
 
+/**
+ * Documentation see library.js
+ */
 async function setFieldValueByInternal(payload) {
-    return await window.osClient.getFieldValueByInternal(payload[1][0]);
+	// Todo
 }
 
 // Export functions to be used in other JavaScript files.
 // Ref: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import
-export {registerOnInitCallback, registerOnUpdateCallback, sendToRichClient};
+export {
+	registerOnInitCallback, 
+	registerOnUpdateCallback, 
+	sendToRichClient
+};
