@@ -44,6 +44,10 @@ function registerOnUpdateCallback(onUpdateCallback, trustedOrigin = "*") {
  * @link https://help.optimal-systems.com/enaio_develop/display/WEB/openIndexData
  */
 async function openIndexData(inNewTab, mode, objectId, objectTypeId = undefined) {
+	if (isModalDialog()) {
+		throw "Not implemented for modal dialog";
+	}
+	
 	return await sendClientMessage(["openIndexData", [inNewTab, mode, objectId, objectTypeId]]);
 }
 
@@ -59,6 +63,10 @@ async function openIndexData(inNewTab, mode, objectId, objectTypeId = undefined)
  * @link https://help.optimal-systems.com/enaio_develop/display/WEB/openLocation
  */
 async function openLocation(inNewTab, objectId, objectTypeId = undefined, parentId = undefined, parentTypeId = undefined) {
+	if (isModalDialog()) {
+		throw "Not implemented for modal dialog";
+	}
+	
 	await sendClientMessage(["openLocation", [inNewTab, objectId, objectTypeId, parentId, parentTypeId]]);
 }
 
@@ -73,6 +81,10 @@ async function openLocation(inNewTab, objectId, objectTypeId = undefined, parent
  * @link https://help.optimal-systems.com/enaio_develop/display/WEB/getSelectedObjects
  */
 async function getSelectedObjects() {
+	if (isModalDialog()) {
+		throw "Not implemented for modal dialog";
+	}
+	
 	return sendClientMessage(["getSelectedObjects", []]);
 }
 
@@ -84,6 +96,10 @@ async function getSelectedObjects() {
  * @link https://help.optimal-systems.com/enaio_develop/display/WEB/refreshHitListObjects
  */
 async function refreshHitListObjects(osIds) {
+	if (isModalDialog()) {
+		throw "Not implemented for modal dialog";
+	}
+	
 	await sendClientMessage(["refreshHitListObjects", [osIds]]);
 }
 
@@ -99,6 +115,10 @@ async function refreshHitListObjects(osIds) {
  * @link https://help.optimal-systems.com/enaio_develop/display/WEB/openHitListByIds
  */
 async function openHitListByIds(objects, inNewTab = false, title = "", subTitle = "", executeSingleHitAction = false) {
+	if (isModalDialog()) {
+		throw "Not implemented for modal dialog";
+	}
+	
 	await sendClientMessage(["openHitListByIds", { 
 		objects,
 		inNewTab,
@@ -113,12 +133,21 @@ async function openHitListByIds(objects, inNewTab = false, title = "", subTitle 
  * Return the value of a field given by its internal name. The return value depends on the field type.
  * See documentation for more information regarding return value.
  *
- * @param internalName The internal name of the field
+ * @param jsob A json object with internalName
  * @return {Promise<string|Array<Array<string>>>}
  * @link https://help.optimal-systems.com/enaio_develop/display/WEB/getFieldValueByInternal
+ * @returns The answer of the client.
  */
-async function getFieldValueByInternal(internalName){
-	return await sendClientMessage(["getFieldValueByInternal", [internalName]]);
+async function getFieldValueByInternal(json) {
+	if (!isModalDialog()) {
+		throw "Not implemented for dashlets";
+	}
+	
+	if (!(json instanceof String)) {
+		json = JSON.stringify(json);
+	}
+	
+	return await sendClientMessage(["getFieldValueByInternal", [json]]);
 }
 
 /**
@@ -126,19 +155,28 @@ async function getFieldValueByInternal(internalName){
  * Set the value of a field given by its internal name in the open index data mask behind the modal dialog.
  * The current value of the index data mask field is completely replaced by the new value.
  *
- * @param internalName The internal name of the field
- * @param value The value to be written into the index data mask field.
+ * @param jsob A json object with internalName and value.
  * @link https://help.optimal-systems.com/enaio_develop/display/WEB/setFieldValueByInternal
+ * @returns The answer of the client.
  */
-async function setFieldValueByInternal(internalName, value){
-	return await sendClientMessage(["setFieldValueByInternal", [internalName, value]]);
+async function setFieldValueByInternal(json) {
+	if (!isModalDialog()) {
+		throw "Not implemented for dashlets";
+	}
+	
+	if (!(json instanceof String)) {
+		json = JSON.stringify(json);
+	}
+	
+	return await sendClientMessage(["setFieldValueByInternal", [json]]);
 }
 
 /**
  * Send a command either to the web client or rich client and return the response.
  * 
+ * @private
  * @param {Object[]} payload The input parameter for the command
- * @returns 
+ * @returns The answer of the client
  */
 async function sendClientMessage(payload) {
 	try {
@@ -152,9 +190,23 @@ async function sendClientMessage(payload) {
 	}
 }
 
+/**
+ * Return true if we are running inside a modal dialog. If we are running inside a dashlet the return is false.
+ *
+ * @private
+ * @returns true if modal dialog, Otherwise false
+ */
+function isModalDialog() {
+	if (window.osClient) {
+		return libRichClient.isModalDialog();
+	}
+	
+	return libWebClient.isModalDialog();
+}
+
 // Export functions to be used in other JavaScript files.
 // Ref: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import
-export { 
+export {
 	// Event Callbacks
 	registerOnInitCallback,
 	registerOnUpdateCallback,

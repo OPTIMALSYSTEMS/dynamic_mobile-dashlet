@@ -4,7 +4,7 @@
 const msgQueue = {};
 const alertQueue = [];
 
-let isModalDialog = false;
+let modalDialog = false;
 
 let webclientOrigin;
 let trustedOrigin;
@@ -35,7 +35,7 @@ function registerOnInitCallback(callback, allowedOrigin) {
  * Ref: https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage
  */
 function registerOnUpdateCallback(callback, allowedOrigin) {
-	if (isModalDialog) {
+	if (modalDialog) {
 		throw "Modal dialogs do not trigger a update event. Please do not register one.";
 	} else {
 		onUpdateCallbackRegistered = true;
@@ -105,7 +105,7 @@ function handlePostMessage(event) {
  */
 function detectDashletModalDialog(data) {
 	if (data.selectedEntry) {
-		isModalDialog = true;
+		modalDialog = true;
 		
 		if (onUpdateCallbackRegistered) {
 			// Unregister onUpdateCallback because it is not available and write a message to console.
@@ -178,10 +178,18 @@ async function sendWebclientMessage(payload, triggerAlert = false) {
     return promise;
 }
 
+/**
+ * Return true if we are running inside a modal dialog. If we are running inside a dashlet the return is false.
+ */
+function isModalDialog() {
+	return modalDialog;
+}
+
 // Export functions to be used in other JavaScript files.
 // Ref: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import
 export {
 	registerOnInitCallback, 
 	registerOnUpdateCallback, 
-	sendWebclientMessage
+	sendWebclientMessage,
+	isModalDialog
 };

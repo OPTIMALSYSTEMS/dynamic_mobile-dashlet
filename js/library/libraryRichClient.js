@@ -5,7 +5,7 @@ let onInitCallback = null;
 let onUpdateCallback = null;
 let onInitUpdateRegistered = false;
 let dashletCache = null; // static data from rich client only one time for a dashlet
-let isModalDialog = false;
+let modalDialog = false;
 
 /**
  * Registers an onInit callback which is executed once the dashlet is initialized.
@@ -23,7 +23,7 @@ function registerOnInitCallback(callback) {
  * @param {Function} callback The callback
  */
 function registerOnUpdateCallback(callback) {
-	if (isModalDialog) {
+	if (modalDialog) {
 		throw "Modal dialogs do not trigger a update event. Please do not register one.";
 	}
 	
@@ -36,6 +36,7 @@ function registerOnUpdateCallback(callback) {
  * We are converting it to be like the webclient structure.
  *
  * @param {Object} initialize data from the rich client.
+ * @private
  */
 async function internalOnInitUpdate(data) {
 	if (data.selectedEntry) {
@@ -45,16 +46,11 @@ async function internalOnInitUpdate(data) {
 			onUpdateCallback = null;
 		}
 		
-		isModalDialog = true;
+		modalDialog = true;
 		internalOnInitModalDialog(data);
 	} else {
 		internalOnInitUpdateDashlet(data);
 	}
-	
-    // display payload info
-	// main.js code eher!!!!!!
-    //const selectedObjectsHTMLElement = document.getElementById("selectedObjects");
-    //selectedObjectsHTMLElement.innerHTML = `${JSON.stringify(selectedEntries)}`;
 }
 
 /**
@@ -65,6 +61,7 @@ async function internalOnInitUpdate(data) {
  * the rich client data as much as possible to be equal to the webclient data.
  *
  * @param {Object} initialize data from the rich client.
+ * @private
  */
 async function internalOnInitUpdateDashlet(data) {
 	if (dashletCache === null) {
@@ -152,6 +149,7 @@ async function internalOnInitUpdateDashlet(data) {
  * Handle the onInit event for modal dialogs and call a callback function if one is registered.
  *
  * @param {Object} initialize data from the rich client.
+ * @private
  */
 function internalOnInitModalDialog(data) {
 	if (onInitCallback != null) {
@@ -164,6 +162,8 @@ function internalOnInitModalDialog(data) {
  * Embed a function to the html file as the rich client looks up for a function
  * named osDashletInit in it. For this example we find that this is a clean solution
  * instead of placing it directly into the html file.
+ *
+ * @private
  */
 function registerOnInitUpdate() {
     if (onInitUpdateRegistered === false) {
@@ -202,6 +202,8 @@ async function sendToRichClient(payload) {
 
 /**
  * Documentation see library.js
+ *
+ * @private
  */
 async function openLocation(payload) {
     // const inNewTab = payload[1][0];
@@ -211,6 +213,8 @@ async function openLocation(payload) {
 
 /**
  * Documentation see library.js
+ *
+ * @private
  */
 async function openIndexData(payload) {
     // const inNewTab = payload[1][0];
@@ -222,6 +226,8 @@ async function openIndexData(payload) {
 
 /**
  * Documentation see library.js
+ *
+ * @private
  */
 async function getSelectedObjects() {
     const selectedObjects = await window.osClient.osjxGetSelectedObjects();
@@ -235,6 +241,8 @@ async function getSelectedObjects() {
 
 /**
  * Documentation see library.js
+ *
+ * @private
  */
 async function refreshHitListObjects(payload) {
     const osId = Number(payload[1][0][0]); // we can only send 1 id
@@ -243,6 +251,8 @@ async function refreshHitListObjects(payload) {
 
 /**
  * Documentation see library.js
+ *
+ * @private
  */
 async function openHitListByIds(payload) {
     const ids = payload[1].objects;
@@ -258,6 +268,8 @@ async function openHitListByIds(payload) {
 
 /**
  * Documentation see library.js
+ *
+ * @private
  */
 async function getFieldValueByInternal(payload) {
     return await window.osClient.getFieldValueByInternal(payload[1][0]);
@@ -265,9 +277,18 @@ async function getFieldValueByInternal(payload) {
 
 /**
  * Documentation see library.js
+ *
+ * @private
  */
 async function setFieldValueByInternal(payload) {
-	// Todo
+	return await window.osClient.setFieldValueByInternal(payload[1][0]);
+}
+
+/**
+ * Return true if we are running inside a modal dialog. If we are running inside a dashlet the return is false.
+ */
+function isModalDialog() {
+	return modalDialog;
 }
 
 // Export functions to be used in other JavaScript files.
@@ -275,5 +296,6 @@ async function setFieldValueByInternal(payload) {
 export {
 	registerOnInitCallback, 
 	registerOnUpdateCallback, 
-	sendToRichClient
+	sendToRichClient,
+	isModalDialog
 };
