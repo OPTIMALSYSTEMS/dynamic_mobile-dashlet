@@ -172,6 +172,17 @@ async function setFieldValueByInternal(json) {
 }
 
 /**
+ *
+ */
+async function getEnvironment() {
+	if (!isModalDialog()) {
+		throw "Not implemented for dashlets";
+	}
+	
+	return await sendClientMessage(["getEnvironment", []]);
+}
+
+/**
  * Send a command either to the web client or rich client and return the response.
  * 
  * @private
@@ -182,9 +193,9 @@ async function sendClientMessage(payload) {
 	try {
 		if (window.osClient) {
 			return libRichClient.sendToRichClient(payload);
-		} else {
-			return libWebClient.sendWebclientMessage(payload);
-		}
+		} 
+		
+		return libWebClient.sendWebclientMessage(payload);
 	} catch (error) {
 		console.log(`dashlet says: error caught in ${payload[0]}`, error);
 	}
@@ -220,5 +231,6 @@ export {
 
 	// Methods modal dialogs
 	getFieldValueByInternal,
-	setFieldValueByInternal
+	setFieldValueByInternal,
+	getEnvironment
 };
