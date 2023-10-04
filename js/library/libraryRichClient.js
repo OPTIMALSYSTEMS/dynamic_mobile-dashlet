@@ -35,7 +35,7 @@ function registerOnUpdateCallback(callback) {
  * Providing only necessary information for this rich client dashlet example.
  * We are converting it to be like the webclient structure.
  *
- * @param {Object} initialize data from the rich client.
+ * @param {Object} data initialize data from the rich client.
  * @private
  */
 async function internalOnInitUpdate(data) {
@@ -49,7 +49,7 @@ async function internalOnInitUpdate(data) {
 		modalDialog = true;
 		internalOnInitModalDialog(data);
 	} else {
-		internalOnInitUpdateDashlet(data);
+		await internalOnInitUpdateDashlet(data);
 	}
 }
 
@@ -60,7 +60,7 @@ async function internalOnInitUpdate(data) {
  * From then on all events are redirected to the update callback. The code inside enrich
  * the rich client data as much as possible to be equal to the webclient data.
  *
- * @param {Object} initialize data from the rich client.
+ * @param {Object} data initialize data from the rich client.
  * @private
  */
 async function internalOnInitUpdateDashlet(data) {
@@ -148,7 +148,7 @@ async function internalOnInitUpdateDashlet(data) {
 /**
  * Handle the onInit event for modal dialogs and call a callback function if one is registered.
  *
- * @param {Object} initialize data from the rich client.
+ * @param {Object} data initialize data from the rich client.
  * @private
  */
 function internalOnInitModalDialog(data) {
@@ -206,7 +206,7 @@ async function sendToRichClient(payload) {
  * @private
  */
 async function openLocation(payload) {
-    // const inNewTab = payload[1][0];
+    // const inNewTab = payload[1][0]; // Only as reminder but not supported by the rich client.
     const osId = Number(payload[1][1]);
     await window.osClient.osjxOpenLocation(osId);
 }
@@ -217,7 +217,7 @@ async function openLocation(payload) {
  * @private
  */
 async function openIndexData(payload) {
-    // const inNewTab = payload[1][0];
+    // const inNewTab = payload[1][0]; // Only as reminder but not supported by the rich client.
     const osId = Number(payload[1][2]);
     const readonly = payload[1][1].toLowerCase() === "view";
 

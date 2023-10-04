@@ -48,7 +48,7 @@ async function openIndexData(inNewTab, mode, objectId, objectTypeId = undefined)
 		throw "Not implemented for modal dialog";
 	}
 	
-	return await sendClientMessage(["openIndexData", [inNewTab, mode, objectId, objectTypeId]]);
+	return sendClientMessage(["openIndexData", [inNewTab, mode, objectId, objectTypeId]]);
 }
 
 /**
@@ -147,7 +147,7 @@ async function getFieldValueByInternal(json) {
 		json = JSON.stringify(json);
 	}
 	
-	return await sendClientMessage(["getFieldValueByInternal", [json]]);
+	return sendClientMessage(["getFieldValueByInternal", [json]]);
 }
 
 /**
@@ -168,7 +168,7 @@ async function setFieldValueByInternal(json) {
 		json = JSON.stringify(json);
 	}
 	
-	return await sendClientMessage(["setFieldValueByInternal", [json]]);
+	return sendClientMessage(["setFieldValueByInternal", [json]]);
 }
 
 /**
@@ -179,7 +179,7 @@ async function getEnvironment() {
 		throw "Not implemented for dashlets";
 	}
 	
-	return await sendClientMessage(["getEnvironment", []]);
+	return sendClientMessage(["getEnvironment", []]);
 }
 
 /**

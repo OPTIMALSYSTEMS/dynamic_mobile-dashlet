@@ -102,8 +102,7 @@ lib.registerOnInitCallback(initDashlet, "*");
 lib.registerOnUpdateCallback(initDashlet, "*");
 
 async function openLocation(inNewTab) {
-  const objectId = lastSelectedEntryOsId;
-  await lib.openLocation(inNewTab, objectId);
+  await lib.openLocation(inNewTab, lastSelectedEntryOsId);
 }
 
 async function openIndexData(formData) {
