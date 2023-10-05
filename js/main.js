@@ -1,5 +1,4 @@
 ﻿import * as lib from "./library/library.js";
-import {getFieldValueByInternal} from "./library/library.js";
 
 let lastSelectedEntryOsId;
 let currentSelectedOsids = [];
