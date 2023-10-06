@@ -54,6 +54,7 @@ window.addEventListener("message", handlePostMessage, false);
  * @link https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage#the_dispatched_event
  */
 function handlePostMessage(event) {
+    // Todo: Why global?
     webclientOrigin = event.origin;
 
     /* Ensure "messages" come from a trusted source i.e. your own enaio® hosted domain.
@@ -125,10 +126,12 @@ function detectDashletModalDialog(data) {
  */
 function handleWebclientMessage(payload) {
     if (payload.msgId && msgQueue[payload.msgId]) {
-        if (payload.data.result !== undefined) {
-            msgQueue[payload.msgId].resolve(payload.data.result);
-        } else if (payload.data.error !== undefined) {
+        if (payload.data.error !== undefined) {
             msgQueue[payload.msgId].reject(payload.data.error);
+        } else if (payload.data.result !== undefined) {
+            msgQueue[payload.msgId].resolve(payload.data.result);
+        } else {
+            msgQueue[payload.msgId].resolve();
         }
 
         if (alertQueue.includes(payload.msgId)) {
@@ -191,5 +194,8 @@ export {
 	registerOnInitCallback, 
 	registerOnUpdateCallback, 
 	sendWebclientMessage,
-	isModalDialog
+	isModalDialog,
+
+    // Only for Unit-Tests
+    handlePostMessage
 };
