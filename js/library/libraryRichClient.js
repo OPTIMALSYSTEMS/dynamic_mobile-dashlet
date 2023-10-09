@@ -288,7 +288,22 @@ async function setFieldValueByInternal(payload) {
  * Return true if we are running inside a modal dialog. If we are running inside a dashlet the return is false.
  */
 function isModalDialog() {
-	return modalDialog;
+	if (!onInitUpdateRegistered) {
+        registerOnInitUpdate();
+    }
+
+    return modalDialog;
+}
+
+/**
+ * This function is only for the unit-tests to reset the rich client library to its original state
+ */
+function reset() {
+    modalDialog = false;
+    onInitCallback = () => {};
+    onUpdateCallback = () => {};
+    onInitUpdateRegistered = false;
+    dashletCache = null;
 }
 
 // Export functions to be used in other JavaScript files.
@@ -297,5 +312,9 @@ export {
 	registerOnInitCallback, 
 	registerOnUpdateCallback, 
 	sendToRichClient,
-	isModalDialog
+	isModalDialog,
+
+    // Only for Unit-Tests
+    reset,
+    registerOnInitUpdate
 };
