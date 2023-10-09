@@ -143,11 +143,7 @@ async function getFieldValueByInternal(json) {
 		throw "Not implemented for dashlets";
 	}
 	
-	if (!(json instanceof String)) {
-		json = JSON.stringify(json);
-	}
-	
-	return sendClientMessage(["getFieldValueByInternal", [json]]);
+	return sendClientMessage(["getFieldValueByInternal", [jsonObjectToString(json)]]);
 }
 
 /**
@@ -163,12 +159,8 @@ async function setFieldValueByInternal(json) {
 	if (!isModalDialog()) {
 		throw "Not implemented for dashlets";
 	}
-	
-	if (!(json instanceof String) && typeof json !== "string") {
-		json = JSON.stringify(json);
-	}
-	
-	return sendClientMessage(["setFieldValueByInternal", [json]]);
+
+	return sendClientMessage(["setFieldValueByInternal", [jsonObjectToString(json)]]);
 }
 
 /**
@@ -199,6 +191,21 @@ async function sendClientMessage(payload) {
 	} catch (error) {
 		console.log(`dashlet says: error caught in ${payload[0]}`, error);
 	}
+}
+
+/**
+ * Checks if the json object is a string. If not the json object is stringify and
+ * returned. Otherwise, it is returned as handed in.
+ *
+ * @private
+ * @returns {string} The stringify json object if it is not already a string.
+ */
+function jsonObjectToString(jsonObject) {
+	if (!(jsonObject instanceof String) && typeof jsonObject !== "string") {
+		return JSON.stringify(jsonObject);
+	}
+
+	return jsonObject;
 }
 
 /**
