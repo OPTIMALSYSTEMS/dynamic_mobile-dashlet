@@ -164,7 +164,7 @@ async function setFieldValueByInternal(json) {
 		throw "Not implemented for dashlets";
 	}
 	
-	if (!(json instanceof String)) {
+	if (!(json instanceof String) && typeof json !== "string") {
 		json = JSON.stringify(json);
 	}
 	
