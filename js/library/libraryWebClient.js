@@ -188,6 +188,16 @@ function isModalDialog() {
 	return modalDialog;
 }
 
+/**
+ * This function is only for the unit-tests to reset the webclient library to its original state
+ */
+function reset() {
+    modalDialog = false;
+    onInitCallback = () => {};
+    onUpdateCallback = () => {};
+    onUpdateCallbackRegistered = false;
+}
+
 // Export functions to be used in other JavaScript files.
 // Ref: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import
 export {
@@ -197,5 +207,6 @@ export {
 	isModalDialog,
 
     // Only for Unit-Tests
-    handlePostMessage
+    handlePostMessage,
+    reset
 };
