@@ -40,6 +40,9 @@ function registerOnUpdateCallback(callback) {
  */
 async function internalOnInitUpdate(data) {
 	if (data.selectedEntry) {
+		console.log(JSON.stringify(data));
+		
+		
 		if (onUpdateCallback != null) {
 			// Unregister onUpdateCallback because it is not available and write a message to console.
 			console.error("Modal dialogs do not trigger a update event. Please do not register one.");
@@ -197,6 +200,7 @@ async function sendToRichClient(payload) {
         case "openHitListByIds":      	return openHitListByIds(payload);
         case "getFieldValueByInternal": return getFieldValueByInternal(payload);
 		case "setFieldValueByInternal": return setFieldValueByInternal(payload);
+		
     }
 }
 
@@ -272,7 +276,8 @@ async function openHitListByIds(payload) {
  * @private
  */
 async function getFieldValueByInternal(payload) {
-    return await window.osClient.getFieldValueByInternal(payload[1][0]);
+	const huhu = await window.osClient.getFieldValueByInternal(payload[1][0]);
+    return JSON.parse(huhu);
 }
 
 /**
@@ -281,7 +286,7 @@ async function getFieldValueByInternal(payload) {
  * @private
  */
 async function setFieldValueByInternal(payload) {
-	return await window.osClient.setFieldValueByInternal(payload[1][0]);
+	return JSON.parse(await window.osClient.setFieldValueByInternal(payload[1][0]));
 }
 
 /**
