@@ -174,7 +174,7 @@ function registerOnInitUpdate() {
 
         const script = document.createElement('script');
         script.type = 'text/javascript';
-        script.innerText = "function osDashletInit(data) { window.internalOnInitUpdate(data); } function osInit(data) { window.internalOnInitUpdate(data); }";
+        script.innerText = "function osDashletInit(data) { window.internalOnInitUpdate(data); } function onInit(data) { window.internalOnInitUpdate(data); }";
 
         document.getElementsByTagName('head')[0].appendChild(script);
 
@@ -200,7 +200,7 @@ async function sendToRichClient(payload) {
         case "openHitListByIds":      	return openHitListByIds(payload);
         case "getFieldValueByInternal": return getFieldValueByInternal(payload);
 		case "setFieldValueByInternal": return setFieldValueByInternal(payload);
-		
+		case "getEnvironment":			return getEnvironment();
     }
 }
 
@@ -276,8 +276,7 @@ async function openHitListByIds(payload) {
  * @private
  */
 async function getFieldValueByInternal(payload) {
-	const huhu = await window.osClient.getFieldValueByInternal(payload[1][0]);
-    return JSON.parse(huhu);
+	return JSON.parse(await window.osClient.getFieldValueByInternal(payload[1][0]));
 }
 
 /**
@@ -287,6 +286,15 @@ async function getFieldValueByInternal(payload) {
  */
 async function setFieldValueByInternal(payload) {
 	return JSON.parse(await window.osClient.setFieldValueByInternal(payload[1][0]));
+}
+
+/**
+ * Documentation see library.js
+ *
+ * @private
+ */
+async function getEnvironment() {
+	return JSON.parse(await window.osClient.getEnvironment());
 }
 
 /**
@@ -320,6 +328,6 @@ export {
 	isModalDialog,
 
     // Only for Unit-Tests
-    reset,
-    registerOnInitUpdate
+    registerOnInitUpdate,	
+    reset
 };
