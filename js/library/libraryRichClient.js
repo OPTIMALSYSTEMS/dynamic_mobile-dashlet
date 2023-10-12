@@ -41,8 +41,7 @@ function registerOnUpdateCallback(callback) {
 async function internalOnInitUpdate(data) {
 	if (data.selectedEntry) {
 		console.log(JSON.stringify(data));
-		
-		
+
 		if (onUpdateCallback != null) {
 			// Unregister onUpdateCallback because it is not available and write a message to console.
 			console.error("Modal dialogs do not trigger a update event. Please do not register one.");
@@ -250,8 +249,10 @@ async function getSelectedObjects() {
  * @private
  */
 async function refreshHitListObjects(payload) {
-    const osId = Number(payload[1][0][0]); // we can only send 1 id
-    await window.osClient.osjxRefreshObjectInLists(osId);
+    for (const objectToRefresh of payload[1]) {
+        const osId = Number(objectToRefresh[0]);
+        await window.osClient.osjxRefreshObjectInLists(osId);
+    }
 }
 
 /**

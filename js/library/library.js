@@ -34,7 +34,7 @@ function registerOnUpdateCallback(onUpdateCallback, trustedOrigin = "*") {
 }
 
 /**
- * Opens the index data mask for the currently selected osid.
+ * Opens the index data mask for the currently selected osId.
  * 
  * @param {boolean} inNewTab indicates whether the index data mask should be opened in a new tab. Default is (false).
  * @param {string} mode should the index data view be opened in read-only mode (view) or in edit mode (edit). Default is (edit) mode.
