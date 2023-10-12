@@ -71,12 +71,13 @@ async function internalOnInitUpdateDashlet(data) {
         dashletCache = {};
         dashletCache.dashletCaption = window.osClient.osjxGetDashletCaption();
         dashletCache.uri = window.osClient.osjxGetDashletURL();
-        dashletCache.languageGuiSelected = window.osClient.osjxGetEnvironment(24);
+        dashletCache.languageGuiSelected = window.osClient.osjxGetEnvironment(35);
         dashletCache.languageObjectDefinition = window.osClient.osjxGetEnvironment(33);
         dashletCache.wfOrgId = window.osClient.osjxGetEnvironment(19);
         dashletCache.mail = window.osClient.osjxGetEnvironment(16);
         dashletCache.username = window.osClient.osjxGetEnvironment(3);
         dashletCache.groups = window.osClient.osjxGetEnvironment(11);
+        dashletCache.fullname = window.osClient.osjxGetEnvironment(14);
     }
 
     const selectedEntries = await getSelectedObjects();
