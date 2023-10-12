@@ -83,8 +83,6 @@ function handlePostMessage(event) {
     const {type, data} = handleWebclientMessage(event.data);
     delete data.dapi; // abstraction layer is taking care of it.
 
-    console.log(`${type} event data:`, data);
-
     if (type === "onInit") {
 		detectDashletModalDialog(data);
         // Do initialization work here.

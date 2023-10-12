@@ -40,8 +40,6 @@ function registerOnUpdateCallback(callback) {
  */
 async function internalOnInitUpdate(data) {
 	if (data.selectedEntry) {
-		console.log(JSON.stringify(data));
-
 		if (onUpdateCallback != null) {
 			// Unregister onUpdateCallback because it is not available and write a message to console.
 			console.error("Modal dialogs do not trigger a update event. Please do not register one.");
@@ -319,6 +317,8 @@ function reset() {
     onUpdateCallback = () => {};
     onInitUpdateRegistered = false;
     dashletCache = null;
+
+    delete window.osClient;
 }
 
 // Export functions to be used in other JavaScript files.
