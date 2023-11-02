@@ -199,6 +199,7 @@ async function sendToRichClient(payload) {
         case "getFieldValueByInternal": return getFieldValueByInternal(payload);
 		case "setFieldValueByInternal": return setFieldValueByInternal(payload);
 		case "getEnvironment":			return getEnvironment();
+        case "closeDialog":             return closeDialog(payload);
     }
 }
 
@@ -295,6 +296,15 @@ async function setFieldValueByInternal(payload) {
  */
 async function getEnvironment() {
 	return JSON.parse(await window.osClient.getEnvironment());
+}
+
+/**
+ * Documentation see library.js
+ *
+ * @private
+ */
+async function closeDialog(payload) {
+    await window.osClient.CloseDialog(payload[1][0]);
 }
 
 /**

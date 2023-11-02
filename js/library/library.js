@@ -164,7 +164,10 @@ async function setFieldValueByInternal(json) {
 }
 
 /**
+ * Return the environment values from the client.
  *
+ * @link https://help.optimal-systems.com/enaio_develop/display/WEB/getEnvironment
+ * @returns The environment values from the client.
  */
 async function getEnvironment() {
 	if (!isModalDialog()) {
@@ -172,6 +175,19 @@ async function getEnvironment() {
 	}
 	
 	return sendClientMessage(["getEnvironment", []]);
+}
+
+/**
+ * Closes the modal dialog
+ *
+ * @param buttonScriptReturnValue
+ */
+async function closeDialog(buttonScriptReturnValue) {
+	if (!isModalDialog()) {
+		throw "Not implemented for dashlets";
+	}
+
+	return sendClientMessage(["closeDialog", [buttonScriptReturnValue]]);
 }
 
 /**
@@ -235,6 +251,7 @@ export {
 	getSelectedObjects,
 	refreshHitListObjects,
 	openHitListByIds,
+	closeDialog,
 
 	// Methods modal dialogs
 	getFieldValueByInternal,
