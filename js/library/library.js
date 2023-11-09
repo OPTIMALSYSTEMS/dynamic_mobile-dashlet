@@ -180,14 +180,14 @@ async function getEnvironment() {
 /**
  * Closes the modal dialog
  *
- * @param buttonScriptReturnValue
+ * @param buttonScriptReturnValue The numeric value which should be sent to the button script
  */
-async function closeDialog(buttonScriptReturnValue) {
+async function closeModalDialog(buttonScriptReturnValue) {
 	if (!isModalDialog()) {
 		throw "Not implemented for dashlets";
 	}
 
-	return sendClientMessage(["closeDialog", [buttonScriptReturnValue]]);
+	return sendClientMessage(["closeModalDialog", [buttonScriptReturnValue]]);
 }
 
 /**
@@ -251,7 +251,7 @@ export {
 	getSelectedObjects,
 	refreshHitListObjects,
 	openHitListByIds,
-	closeDialog,
+	closeModalDialog,
 
 	// Methods modal dialogs
 	getFieldValueByInternal,

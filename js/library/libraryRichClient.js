@@ -199,7 +199,7 @@ async function sendToRichClient(payload) {
         case "getFieldValueByInternal": return getFieldValueByInternal(payload);
 		case "setFieldValueByInternal": return setFieldValueByInternal(payload);
 		case "getEnvironment":			return getEnvironment();
-        case "closeDialog":             return closeDialog(payload);
+        case "closeModalDialog":        return closeModalDialog(payload);
     }
 }
 
@@ -303,8 +303,8 @@ async function getEnvironment() {
  *
  * @private
  */
-async function closeDialog(payload) {
-    await window.osClient.CloseDialog(payload[1][0]);
+async function closeModalDialog(payload) {
+    await window.osClient.closeModalDialog(payload[1][0]);
 }
 
 /**
