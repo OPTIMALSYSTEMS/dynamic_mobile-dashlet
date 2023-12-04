@@ -211,7 +211,13 @@ async function sendToRichClient(payload) {
 async function openLocation(payload) {
     // const inNewTab = payload[1][0]; // Only as reminder but not supported by the rich client.
     const osId = Number(payload[1][1]);
-    await window.osClient.osjxOpenLocation(osId);
+    const objectTypeId = Number(payload[1][2]);
+
+    if ((objectTypeId >>> 16) === 0) {
+        await window.osClient.osjxOpenObject(osId);
+    } else {
+        await window.osClient.osjxOpenLocation(osId);
+    }
 }
 
 /**
