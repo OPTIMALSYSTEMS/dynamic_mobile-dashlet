@@ -77,7 +77,7 @@ async function internalOnInitUpdateDashlet(data) {
     let selectedEntries = await getSelectedObjects();
 
     if (selectedEntries == null || selectedEntries.length == 0 || selectedEntries[0].objectId == "" || selectedEntries[0].objectId == void 0) {
-        // On opening a index data mask for a different ECM object out of the dashlet the selectedEntries has one element
+        // On opening an index data mask for a different ECM object out of the dashlet the selectedEntries has one element
         // but the objectId and objectTypeId are empty. We fix this by assigning the information from the init event.
         selectedEntries = [{
             "objectId": data.objectident,
