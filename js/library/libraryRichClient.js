@@ -84,9 +84,14 @@ async function internalOnInitUpdateDashlet(data) {
         // On opening an index data mask for a different ECM object out of the dashlet the selectedEntries has one element
         // but the objectId and objectTypeId are empty. We fix this by assigning the information from the init event.
         selectedEntries = [{
-            "objectId": data.objectident,
-            "objectTypeId": data.objecttype
+            objectId: data.objectident,
+            objectTypeId: data.objecttype
         }];
+    }
+
+    // For search masks we have a selected object with objectId zero. There isn't a selected object.
+    if (selectedEntries.length === 1 && selectedEntries[0].objectId === "0" && selectedEntries[0].objectTypeId === "0") {
+        selectedEntries = [];
     }
 
     for (const selectedEntry of selectedEntries) {
