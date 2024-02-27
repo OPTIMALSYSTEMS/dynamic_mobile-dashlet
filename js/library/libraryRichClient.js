@@ -137,11 +137,11 @@ async function internalOnInitUpdateDashlet(data) {
             pagecount: data.pagecount,
             searchterm: data.searchterm
         },
-        selectedEntries: selectedEntries.map(f => ({
-            osid: f.objectId,
-            objectTypeId: f.objectTypeId,
-            objectType: f.objectType,
-            mainType: f.mainType
+        selectedEntries: selectedEntries.map(selectedEntry => ({
+            osid: selectedEntry.objectId,
+            objectTypeId: selectedEntry.objectTypeId,
+            objectType: selectedEntry.objectType,
+            mainType: selectedEntry.mainType
         })),
         sessionInfo: {
             language: dashletCache.languageGuiSelected.substring(0, 2), // only "fr" instead of "fra"
@@ -271,8 +271,8 @@ async function openIndexData(payload) {
  */
 async function getSelectedObjects() {
     const selectedObjects = await window.osClient.osjxGetSelectedObjects();
-    return selectedObjects.split(";").map(f => {
-        const split = f.split(",");
+    return selectedObjects.split(";").map(selectedObject => {
+        const split = selectedObject.split(",");
         const retVal = {
             objectId: split[0],
             objectTypeId: split[1]
@@ -305,7 +305,7 @@ async function openHitListByIds(payload) {
 
     const request = {
         title,
-        hits: ids.map(f => ({id: f.objectId, type: f.objectTypeId}))
+        hits: ids.map(hit => ({id: hit.objectId, type: hit.objectTypeId}))
     };
 
     await window.osClient.osjxOpenResultList(JSON.stringify(request));

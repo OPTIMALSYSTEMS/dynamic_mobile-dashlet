@@ -233,7 +233,7 @@ async function sendClientMessage(payload) {
  */
 function jsonObjectToString(jsonObject) {
 	if (!(jsonObject instanceof String) && typeof jsonObject !== "string") {
-		if (jsonObject.value instanceof Object && typeof jsonObject.value === "object") {
+		if (typeof jsonObject.value === "object" && !Array.isArray(jsonObject.value)) {
 			jsonObject.value = JSON.stringify(jsonObject.value);
 		}
 
