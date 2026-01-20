@@ -93,6 +93,66 @@
             </p>
           </div>
         </div>
+        <div class="spike-tests">
+          <section class="spike-card">
+            <header class="spike-head">
+              <p class="spike-eyebrow">Dashlet SPIKE</p>
+              <p class="section-heading spike-title">
+                Sandbox and download tests
+              </p>
+              <p class="section-text spike-text">
+                Validate allow-popups-to-escape-sandbox and allow-downloads
+                behavior with real user gestures.
+              </p>
+            </header>
+            <div class="spike-grid">
+              <button id="openPopupTest" class="spike-btn">
+                Open popup
+              </button>
+              <button id="openPopupData" class="spike-btn">
+                Open popup (data URL)
+              </button>
+              <button id="openPopupBlob" class="spike-btn">
+                Open popup (blob URL)
+              </button>
+              <button id="openPopupHttps" class="spike-btn">
+                Open popup (https)
+              </button>
+              <button id="topNavigateHttps" class="spike-btn spike-btn--ghost">
+                Top navigate (https)
+              </button>
+            </div>
+            <div class="spike-grid spike-grid--downloads">
+              <button id="downloadText" class="spike-btn spike-btn--alt">
+                Download text file
+              </button>
+              <button id="downloadBlob" class="spike-btn spike-btn--alt">
+                Download via blob
+              </button>
+              <button id="downloadPdf" class="spike-btn spike-btn--alt">
+                Download sample PDF
+              </button>
+              <a
+                id="downloadLink"
+                class="spike-btn spike-btn--ghost"
+                download="dashlet-download.txt"
+                href="#"
+                >Download via link</a
+              >
+            </div>
+            <p id="spikeLog" class="spike-log" aria-live="polite"></p>
+          </section>
+          <section class="spike-card spike-card--config">
+            <header class="spike-head">
+              <p class="spike-eyebrow">Dashlet config</p>
+              <p class="section-heading spike-title">dashlets.json parameters</p>
+              <p class="section-text spike-text">
+                Values received from the webclient for this dashlet.
+              </p>
+            </header>
+            <pre id="dashletConfig" class="spike-config"></pre>
+          </section>
+        </div>
         <div class="methods">
           <div>
             <p class="section-heading">Methoden</p>
